@@ -15,7 +15,7 @@ on:
         description: 'Image to build'
         required: true
         type: choice
-        options: [basic, mpi, cuda, sycl]
+        options: [minimal, cross, wasm, android, bleeding, basic, mpi, cuda, sycl]
       tag:
         description: 'Tag to publish under, following the existing scheme (v11, sycl-v2, ...)'
         required: true
@@ -135,6 +135,6 @@ jobs:
           context: ${{ matrix.image }}
           push: ${{ github.event_name == 'workflow_dispatch' }}
           tags: ghcr.io/${{ github.repository }}:${{ inputs.tag || format('{0}-dry-run', matrix.image) }}
-          no-cache: ${{ inputs.refresh == true }}
+          no-cache: ${{ inputs.refresh == true || matrix.image == 'bleeding' }}
           cache-from: type=gha,scope=${{ matrix.image }}
           cache-to: ${{ github.event_name == 'workflow_dispatch' && format('type=gha,mode=max,scope={0}', matrix.image) || '' }}
