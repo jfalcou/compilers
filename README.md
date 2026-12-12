@@ -24,6 +24,7 @@ The container images the CI of a family of C++ libraries runs in, published to
 | C and C++ | Clang | 22, and `clang` and `clang++` point at it |
 | Standard library | libc++ and libc++abi | 22 |
 | Sanitizers | compiler-rt | 22 |
+| Sanitizers | `llvm-symbolizer-22`, alone of the `llvm-22` package | 22 |
 | Build | CMake, Ninja, Make | from apt |
 | Debug | Valgrind | from apt |
 | Other | Python 3, git, curl | from apt |
