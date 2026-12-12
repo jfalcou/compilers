@@ -6,11 +6,10 @@ The container images the CI of a family of C++ libraries runs in, published to
 | Directory | Tag | Base | What it carries |
 |---|---|---|---|
 | `minimal/` | `minimal-v1` | `ubuntu:resolute` | GCC 15 and 16, Clang 22, CMake, Ninja, Make, Valgrind |
-| `cross/` | `cross-v1` | `ghcr.io/jfalcou/compilers:minimal-v1` | the minimal image plus the cross toolchains and QEMU |
+| `cross/` | `cross-v1` | `ghcr.io/jfalcou/compilers:minimal-v1` | the minimal image plus the cross toolchains, QEMU, and the Android NDK |
 | `wasm/` | `wasm-v1` | `ghcr.io/jfalcou/compilers:minimal-v1` | the minimal image plus Emscripten |
-| `android/` | `android-v1` | `ghcr.io/jfalcou/compilers:minimal-v1` | the minimal image plus the Android NDK |
 | `bleeding/` | `bleeding` | `ghcr.io/jfalcou/compilers:minimal-v1` | the minimal image plus the trunks of GCC and Clang |
-| `basic/` | `v11` | `ghcr.io/jfalcou/compilers:cross-v1` | the cross, wasm, and android images in one, plus Doxygen, coverage, GDB, perf |
+| `basic/` | `v11` | `ghcr.io/jfalcou/compilers:cross-v1` | the cross and wasm images in one, plus Doxygen, coverage, GDB, perf |
 | `mpi/` | `mpi-v1` | `ghcr.io/jfalcou/compilers:v11` | the basic image plus OpenMPI |
 | `sycl/` | `sycl-v1` | `archlinux/archlinux` | Intel oneAPI DPC++, for `icpx` and SYCL |
 | `cuda/` | none in use | `nvcr.io/nvidia/cuda:12.3.1-devel-ubi8` | CUDA 12.3 with CMake and Ninja |
@@ -38,7 +37,7 @@ in each. Boost, GMP, MPFR, lld, GDB, and the coverage tools come with `basic/`.
 | `cross/` | g++-16 for aarch64, armhf, riscv64, powerpc64, powerpc64le | from apt |
 | `cross/` | QEMU user mode | from apt |
 | `wasm/` | Emscripten SDK, with `EMSDK`, `EM_CONFIG`, and `EMSDK_NODE` set | 5.0.5, pinned by tag |
-| `android/` | Android NDK, at `ANDROID_NDK_ROOT` | r27d, 27.3.13750724, downloaded and checked against its sha256 |
+| `cross/` | Android NDK, at `ANDROID_NDK_ROOT` | r27d, 27.3.13750724, downloaded and checked against its sha256 |
 | `bleeding/` | GCC trunk, as `gcc-trunk` and `g++-trunk`, which set the run path of its libstdc++ | the nightly archive of Compiler Explorer |
 | `bleeding/` | Clang trunk, as `clang-trunk` and `clang++-trunk` | the nightly packages of apt.llvm.org |
 | `bleeding/` | libc++ and libc++abi of the trunk, which replace 22 | the nightly packages of apt.llvm.org |
@@ -95,7 +94,7 @@ existing scheme (`v11`, `sycl-v2`). `refresh` ignores the layer cache. A pull re
 images whose own `Dockerfile` it touched, under `<image>-dry-run`, and publishes nothing.
 
 A change of an image reaches the images built from it once each is published again: `minimal`
-first, the four images built from it next, then `basic`, then `mpi`. The build of a pull request
+first, the three images built from it next, then `basic`, then `mpi`. The build of a pull request
 starts from the published tag of the base as well.
 
 By hand:

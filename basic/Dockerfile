@@ -1,20 +1,18 @@
 ##======================================================================================================================
 ##  Multi-Arch C++ & WebAssembly Development Environment
 ##
-##  The cross image plus Emscripten and the Android NDK, each copied from the image that installs it, Doxygen, and the
-##  tools of coverage, debugging and profiling.
+##  The cross image plus Emscripten, copied from the image that installs it, Doxygen, and the tools of coverage,
+##  debugging and profiling.
 ##======================================================================================================================
 # syntax=docker/dockerfile:1.7
 
 ARG CROSS_TAG=cross-v1
 ARG WASM_TAG=wasm-v1
-ARG ANDROID_TAG=android-v1
 ARG EMSDK_VERSION=5.0.5
 ARG DOXYGEN_VERSION=1.16.1
 ARG DOXYGEN_SHA256=a56f885d37e3aae08a99f638d17bbb381224c03a878d9e2dda4f9fa4baf1d8bd
 
-FROM ghcr.io/jfalcou/compilers:${WASM_TAG}    AS wasm
-FROM ghcr.io/jfalcou/compilers:${ANDROID_TAG} AS android
+FROM ghcr.io/jfalcou/compilers:${WASM_TAG} AS wasm
 
 ##======================================================================================================================
 ## DOXYGEN - a single binary, fetched by pinned version and verified before it is unpacked
@@ -66,12 +64,8 @@ ENV EMSDK_VERSION=${EMSDK_VERSION}
 ENV EM_CONFIG=/opt/wasm/emsdk/.emscripten
 ENV EMSDK_NODE=/opt/wasm/emsdk/node/current/bin/node
 
-## ANDROID CONFIG
-ENV ANDROID_NDK_ROOT=/opt/android-ndk
-
-COPY --link --from=wasm    /opt/wasm        /opt/wasm
-COPY --link --from=android /opt/android-ndk /opt/android-ndk
-COPY --link --from=doxygen /out/doxygen     /usr/local/bin/doxygen
+COPY --link --from=wasm    /opt/wasm    /opt/wasm
+COPY --link --from=doxygen /out/doxygen /usr/local/bin/doxygen
 
 ## SMOKE TEST
 ## Fails the build rather than shipping a toolchain that cannot run. It is the only place that sees the assembled
