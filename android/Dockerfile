@@ -31,9 +31,6 @@ RUN   cd /tmp                                                                   
 ##======================================================================================================================
 FROM ghcr.io/jfalcou/compilers:${BASE_TAG}
 
-## LINK THE PACKAGE BACK TO ITS SOURCES SO GHCR GRANTS THIS REPO WRITE ACCESS
-LABEL org.opencontainers.image.source="https://github.com/jfalcou/compilers"
-
 ENV ANDROID_NDK_ROOT=/opt/android-ndk
 
 COPY --link --from=ndk /opt/android-ndk /opt/android-ndk

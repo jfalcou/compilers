@@ -29,15 +29,15 @@ The container images the CI of a family of C++ libraries runs in, published to
 | Other | Python 3, git, curl | from apt |
 
 Every image below starts from this image, `sycl/` and `cuda/` aside: a compiler has the same name
-and the same version in each. `basic/` alone has Boost, GMP, MPFR, lld, GDB, and the coverage tools.
+in each. Boost, GMP, MPFR, lld, GDB, and the coverage tools come with `basic/`.
 
 ## Contents of the images built from `minimal/`
 
 | Image | Tool | Version |
 |---|---|---|
 | `cross/` | g++-16 for aarch64, armhf, riscv64, powerpc64, powerpc64le | from apt |
-| `cross/` | QEMU user mode, with binfmt | from apt |
-| `wasm/` | Emscripten SDK, with the `EMSDK` environment of `basic/` | 5.0.5, pinned by tag |
+| `cross/` | QEMU user mode | from apt |
+| `wasm/` | Emscripten SDK, with `EMSDK`, `EM_CONFIG`, and `EMSDK_NODE` set | 5.0.5, pinned by tag |
 | `android/` | Android NDK, at `ANDROID_NDK_ROOT` | r27d, 27.3.13750724, downloaded and checked against its sha256 |
 | `bleeding/` | GCC trunk, as `gcc-trunk` and `g++-trunk`, which set the run path of its libstdc++ | the nightly archive of Compiler Explorer |
 | `bleeding/` | Clang trunk, as `clang-trunk` and `clang++-trunk` | the nightly packages of apt.llvm.org |
@@ -95,7 +95,8 @@ existing scheme (`v11`, `sycl-v2`). `refresh` ignores the layer cache. A pull re
 images whose own `Dockerfile` it touched, under `<image>-dry-run`, and publishes nothing.
 
 A change of an image reaches the images built from it once each is published again: `minimal`
-first, the four images built from it next, then `basic`, then `mpi`.
+first, the four images built from it next, then `basic`, then `mpi`. The build of a pull request
+starts from the published tag of the base as well.
 
 By hand:
 
@@ -115,6 +116,7 @@ container:
 A platform matrix names the tag alone:
 
 ```yaml
-- { name: "gcc"  , preset: "gcc"  , image: "v11"      }
-- { name: "icpx" , preset: "icpx" , image: "sycl-v1"  }
+- { name: "gcc"  , preset: "gcc"  , image: "minimal-v1" }
+- { name: "wasm" , preset: "wasm" , image: "wasm-v1"    }
+- { name: "icpx" , preset: "icpx" , image: "sycl-v1"    }
 ```

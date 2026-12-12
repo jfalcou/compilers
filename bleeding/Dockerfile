@@ -11,9 +11,6 @@ FROM ghcr.io/jfalcou/compilers:${BASE_TAG}
 
 ARG GCC_TRUNK_DATE=
 
-## LINK THE PACKAGE BACK TO ITS SOURCES SO GHCR GRANTS THIS REPO WRITE ACCESS
-LABEL org.opencontainers.image.source="https://github.com/jfalcou/compilers"
-
 RUN   curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key -o /etc/apt/keyrings/apt.llvm.org.asc                    &&  \
       echo "deb [signed-by=/etc/apt/keyrings/apt.llvm.org.asc] https://apt.llvm.org/resolute/ llvm-toolchain-resolute main" \
       > /etc/apt/sources.list.d/apt.llvm.org.list                                                                   &&  \

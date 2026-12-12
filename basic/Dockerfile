@@ -1,9 +1,8 @@
 ##======================================================================================================================
 ##  Multi-Arch C++ & WebAssembly Development Environment
 ##
-##  The cross image plus Emscripten and the Android NDK, each taken from the image that installs it, Doxygen, and the
-##  tools of coverage, debugging and profiling. Everything the final image keeps from another image arrives through
-##  COPY --link.
+##  The cross image plus Emscripten and the Android NDK, each copied from the image that installs it, Doxygen, and the
+##  tools of coverage, debugging and profiling.
 ##======================================================================================================================
 # syntax=docker/dockerfile:1.7
 

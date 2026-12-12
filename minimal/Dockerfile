@@ -1,8 +1,8 @@
 ##======================================================================================================================
 ##  Minimal C++ Development Environment
 ##
-##  The image has g++ 15 and 16, clang++ 22 with libc++, CMake, Ninja, Make, Valgrind, git, curl and Python 3. Every
-##  other image of the repository starts from it.
+##  The image has g++ 15 and 16, clang++ 22 with libc++, CMake, Ninja, Make, Valgrind, git, curl and Python 3. The
+##  cross, wasm, android, bleeding and basic images start from it.
 ##======================================================================================================================
 FROM ubuntu:resolute
 

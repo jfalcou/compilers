@@ -33,9 +33,6 @@ FROM ghcr.io/jfalcou/compilers:${BASE_TAG}
 
 ARG EMSDK_VERSION
 
-## LINK THE PACKAGE BACK TO ITS SOURCES SO GHCR GRANTS THIS REPO WRITE ACCESS
-LABEL org.opencontainers.image.source="https://github.com/jfalcou/compilers"
-
 ENV PATH=/opt/wasm/emsdk:/opt/wasm/emsdk/upstream/emscripten:/opt/wasm/emsdk/node/current/bin:$PATH
 ENV EMSDK=/opt/wasm/emsdk
 ENV EMSDK_VERSION=${EMSDK_VERSION}
