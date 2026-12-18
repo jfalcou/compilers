@@ -5,7 +5,7 @@ The container images the CI of a family of C++ libraries runs in, published to
 
 | Directory | Tag | Base | What it carries |
 |---|---|---|---|
-| `minimal/` | `minimal-v1` | `ubuntu:resolute` | GCC 15 and 16, Clang 22, CMake, Ninja, Make, Valgrind |
+| `minimal/` | `minimal-v1` | `ubuntu:resolute` | GCC 15 and 16, Clang 22, OpenBLAS, CMake, Ninja, Make, Valgrind |
 | `cross/` | `cross-v1` | `ghcr.io/jfalcou/compilers:minimal-v1` | the minimal image plus the cross toolchains, QEMU, and the Android NDK |
 | `wasm/` | `wasm-v1` | `ghcr.io/jfalcou/compilers:minimal-v1` | the minimal image plus Emscripten |
 | `doc/` | `doc-v1` | `ghcr.io/jfalcou/compilers:minimal-v1` | the minimal image plus Doxygen and gcovr |
@@ -25,6 +25,8 @@ The container images the CI of a family of C++ libraries runs in, published to
 | Standard library | libc++ and libc++abi | 22 |
 | Sanitizers | compiler-rt | 22 |
 | Sanitizers | `llvm-symbolizer-22`, alone of the `llvm-22` package | 22 |
+| OpenMP | libomp, for `clang++ -fopenmp` | 22 |
+| Numerics | OpenBLAS, its shared library alone | from apt |
 | Build | CMake, Ninja, Make | from apt |
 | Debug | Valgrind | from apt |
 | Other | Python 3, git, curl | from apt |
@@ -68,7 +70,8 @@ the layer cache. Its `GCC_TRUNK_DATE` argument names another day, as `YYYYMMDD`.
 | Build | CMake, Ninja, Make | from apt |
 | Debug | GDB, Valgrind | from apt |
 | Profiling | perf | from apt, `linux-perf` |
-| Numerics | GMP, MPFR, MPFR C++ | from apt |
+| OpenMP | libomp, for `clang++ -fopenmp` | 22 |
+| Numerics | GMP, MPFR, MPFR C++, OpenBLAS | from apt |
 | Other | Boost headers, clang-format, lld, llvm, Python 3, git | from apt |
 
 ### Environment
